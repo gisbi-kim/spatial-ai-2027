@@ -79,6 +79,50 @@
 .planned mark{background:#ffea93;color:#452f04}
 .documents .fact .peek{font-size:12px;padding-inline:10px}
 @media(max-width:640px){#targetStrip{gap:4px;padding:4px 8px;font-size:12px}.targetIndex{padding:12px}.targetIndex button{font-size:13px}}
+.bar{overflow-x:auto;scrollbar-width:none}.bar button{flex-shrink:0}
+.permalink,.dhead .permalink,.vtop .permalink{color:var(--blue);background:#eff5ff;padding:8px 12px;border-radius:9px;white-space:nowrap;font-size:13px;font-weight:700;flex:none}
+.permalink:hover{background:#deebff}.heading{flex-wrap:wrap;justify-content:flex-start}.heading .toolbar,.dhead .permalink{margin-left:auto}.dhead{gap:9px}
+#layout[hidden],#sort[hidden]{display:none}
+.tmTop,.tmMonths,.tmLegend,.tmKey,.tmKey span{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.tmTop{justify-content:space-between;margin:14px 0 12px}.tmTop small,.tmHint,.tmKey{color:#536582;font-size:13px}
+.tmMonths{gap:2px;background:#f1f4f9;border-radius:10px;padding:4px}.tmMonths button{font-size:14px;padding:6px 18px;font-weight:700;color:#54637a;border-radius:7px}
+.tmMonths button[aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 1px 5px #143d7b20}
+.tm-all,.tm-fund{--ink:#1554cf;--tint:#ebf3ff;--mid:#bed6ff}
+.tm-ask{--ink:#a44100;--tint:#fff4e0;--mid:#ffdb9f}
+.tm-notice{--ink:#007566;--tint:#e3f8f5;--mid:#a5e5db}
+.tm-plan{--ink:#6841b0;--tint:#f4efff;--mid:#dac8fb}
+.tm-wait{--ink:#526179;--tint:#f3f6fa;--mid:#c4cada}
+.tmLegend button{border-radius:20px;border:1px solid var(--line);padding:6px 14px;font-size:14px;font-weight:600}
+.tmLegend b{color:var(--ink)}.tmLegend button:is(:hover,[aria-pressed=true]){background:var(--tint);border-color:var(--ink);color:var(--ink)}
+.tmKey{margin:16px 0 10px;gap:16px;font-size:12px}.tmKey span:before{content:'';width:17px;height:9px;background:#bed6ff;border-radius:3px}
+.tmKey span:nth-child(2):before,.tmApprove{width:9px;height:9px;transform:rotate(45deg);background:#18336b;border-radius:1px}
+.tmKey span:nth-child(3):before{background:#f4efff;border:1px dashed #7850bb}.tmKey span:nth-child(4):before{width:2px;height:13px;background:#ec4661}
+#board{--col:clamp(285px,26vw,350px);max-height:min(68vh,760px);overflow:auto;border:1px solid #d5deec;border-radius:14px;isolation:isolate;position:relative;font-variant-numeric:tabular-nums}
+.tmInner{min-width:calc(var(--col) + 510px)}.tmInner.wide{min-width:calc(var(--col) + 880px)}
+.tmAxis,.tmRow{display:grid;grid-template-columns:var(--col) minmax(0,1fr);width:100%;gap:0;text-align:left;border-bottom:1px solid var(--line);align-items:stretch}
+.tmRow:hover,.tmRow:hover .tmName{background:#f5f9ff}.tmRow:focus-visible{outline-offset:-3px}
+.tmName{display:flex;flex-direction:column;justify-content:center;gap:2px;background:white;position:sticky;left:0;z-index:2;border-right:1px solid #ccd7e7;padding:10px 15px;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.tmName small{font-size:12px;color:#536582}.tmName em{font-size:12px;font-style:normal;color:var(--ink);font-weight:600}
+.tmGroup{background:var(--tint);color:var(--ink);padding:6px 0;font-size:13px;font-weight:700}
+.tmGroup span{position:sticky;left:0;padding:0 15px}
+.tmTrack{position:relative;display:block;overflow:hidden;height:100%}
+.tmAxis{position:sticky;top:0;z-index:4;background:#f5f8fc;box-shadow:0 1px 3px #173b6910}
+.tmAxis .tmName{background:#f5f8fc;font-weight:bold;min-height:59px}.tmAxis small{font-weight:400}
+.tmAxis .tmTrack strong,.tmAxis .tmTrack span{position:absolute;text-align:center;font-size:13px;top:8px}
+.tmAxis .tmTrack span{top:auto;bottom:6px;font-size:12px;color:#65738e;transform:translateX(-50%)}
+.weekLine,.monthLine,.tmToday{position:absolute;inset-block:0;width:1px;background:#e9eff7}.monthLine{background:#c1cfe3}.tmToday{background:#ef4262;width:2px;opacity:.75}
+.tmBar,.tmSide,.tmWait,.tmApprove{position:absolute;top:50%;transform:translateY(-50%);color:var(--ink);font-size:12px;font-weight:700;white-space:nowrap}
+.tmBar{display:flex;align-items:center;justify-content:center;background:var(--mid);border-radius:6px;height:25px;overflow:hidden;border-right:3px solid var(--ink)}
+.tm-plan .tmBar{background:#efe9fdda;border:1px dashed var(--ink)}
+.tmBar.tmPoint{height:13px;width:13px;margin-left:-6px;border-radius:50%;background:var(--ink);border:2px solid white;box-shadow:0 0 0 1px var(--ink)}
+.tmSide{padding:0 13px}.tmSide.flip{transform:translate(-100%,-50%)}.tmWait{left:12px}
+.tmApprove{transform:translate(-50%,-50%) rotate(45deg);outline:2px solid white}
+@media(max-width:900px){.heading{flex-direction:row;align-items:center}.heading .toolbar{width:100%}.heading .permalink{margin-left:auto}#board{--col:230px}}
+@media(max-width:640px){#board{--col:clamp(137px,41vw,205px)}.tmName{font-size:12px;padding:8px;word-break:normal}.tmName small,.tmName em{font-size:11px}.tmAxis small{display:none}.tmMonths button{padding:6px 11px;font-size:13px}.tmTop small{font-size:11px}.tmKey,.tmLegend{gap:6px}.tmLegend button{padding:5px 10px;font-size:12px}.tmKey span{gap:4px;font-size:11px}.tmGroup span{padding:0 8px}.tmAxis .tmTrack strong{top:7px}.tmHint{font-size:12px}.heading .permalink,.dhead .permalink{font-size:12px;padding:6px 8px}.vtop .permalink,.vtop button{font-size:12px;padding:8px}.tmGroup{font-size:12px}.dhead{font-size:13px}}
+@media(max-width:510px){.vtop{flex-wrap:wrap;padding:7px 10px}.vtop>div{flex:1 0 100%;display:flex;align-items:center;gap:6px}#vfile{display:none}#vname{-webkit-line-clamp:1}.vtop button{flex:1}.heading h2{font-size:17px}.heading{gap:6px}}
+.tmName small,.tmName em{word-break:keep-all}
+.tmAxis .tmTrack span,.tmAxis .tmTrack strong{z-index:1}
+@media(max-width:640px){.tmName small,.tmName em{font-size:11px;line-height:1.4}}
 </style></head>
 <body><header class="wrap top"><button class="brand" onclick="home()" aria-label="Spatial AI 2027 과제 알림 홈"><svg viewBox="0 0 36 36" style="stroke:none"><rect x="1" y="1" width="34" height="34" rx="10" fill="#1657ee"/><path d="M8 19l6 6L28 11" fill="none" stroke="white" stroke-width="4"/><circle cx="11" cy="10" r="3" fill="#ffd151"/></svg><span>Spatial AI <b>2027</b><small>과제 알림</small></span></button>
 <label class="search"><span data-i="search"></span><input id="q" type="search" aria-label="과제 검색" placeholder="과제명, 부처, 기술 키워드로 검색" autocomplete="off"></label>
@@ -89,7 +133,7 @@
  <div class="freshrow"><b>새로 반영한 분석</b><button onclick="openBrief(20)">경찰청 사전공고 ↗</button><button onclick="openBrief(18)">농진청 1차 ↗</button><button onclick="openBrief(17)">중기부 본공고 ↗</button></div>
  <div class="opinion"><button onclick="go('survey')"><b>기술수요조사</b> · 연구비 신청 아님</button><span>의견 제출 기한</span><button onclick="openItem(64)">12.31　미래모빌리티 →</button><button onclick="openItem(65)">01.14　조선해양 →</button></div>
 </div>
-<section id="catalog"><div class="row between heading"><h2><span id="title"></span><span class="count" id="count"></span></h2>
+<section id="catalog"><div class="row between heading"><h2><span id="title"></span><span class="count" id="count"></span></h2><button class="permalink" onclick="copyHere(this)">링크 복사</button>
 <div class="toolbar"><select id="org" aria-label="부처 선택"></select><select id="stage" aria-label="공고 단계"></select><select id="sort" aria-label="정렬"><option>추천순</option><option>마감 임박순</option><option>총액 높은순</option><option>최근 자료순</option></select><button class="tool" id="layout" title="목록 전환"></button></div></div>
 <div class="tabs" id="cats"></div><div id="msg" class="note" hidden></div><div id="results"></div></section>
 <footer class="foot"><b>Spatial AI 2027 과제 알림</b> &nbsp; · &nbsp; 2027 로봇·공간인지 연구과제 가이드<br><span id="stamp"></span> 자료 기준 · 한국시간(KST) · 순위는 공간인지·로보틱스 연구팀의 기술 적합도와 참여 가능성을 고려한 추천이야. 공식 평가 순위와는 무관해.<br>예산은 카드에 표시한 범위 기준이야. 신청 전에 해당 기관의 최신 공고와 정정 내용을 확인해. 원문 164개 · 한글 문서는 변환 미리보기로 제공해. 정확한 문구와 양식은 원본을 확인해.<details><summary>문서 뷰어와 라이선스</summary>한글 미리보기 생성에 rhwp를 사용했어. PDF 표시는 PDF.js 5.6.205를 사용해.<pre style="white-space:pre-wrap;text-align:left">
@@ -270,13 +314,13 @@
 
    END OF TERMS AND CONDITIONS
 </pre></details></footer></main>
-<div class="drawer" id="tray" hidden></div><div id="toast" class="toast" hidden role="status"></div><dialog id="dialog"><div class="dhead"><b id="dlabel"></b><button aria-label="닫기" onclick="closeD()" data-i="x"></button></div><div id="detail" class="dlg"></div></dialog><dialog id="reader" aria-labelledby="vname">
-<div class="vtop"><div><b id="vname"></b><span id="vfile"></span></div><button id="vsav">원본 받기 ↓</button><button aria-label="문서 닫기" id="vclose" onclick="leave()" autofocus>닫기 ✕</button></div>
+<div class="drawer" id="tray" hidden></div><div id="toast" class="toast" hidden role="status"></div><dialog id="dialog"><div class="dhead"><b id="dlabel"></b><button class="permalink" onclick="copyHere(this)">링크 복사</button><button aria-label="닫기" onclick="closeD()" data-i="x"></button></div><div id="detail" class="dlg"></div></dialog><dialog id="reader" aria-labelledby="vname">
+<div class="vtop"><div><b id="vname"></b><span id="vfile"></span></div><button class="permalink" onclick="copyHere(this)">쪽 링크 복사</button><button id="vsav">원본 받기 ↓</button><button aria-label="문서 닫기" id="vclose" onclick="leave()" autofocus>닫기 ✕</button></div>
 <div class="vctrl">
 <div class="vmodes" role="group" aria-label="문서 보기 방식">
 <button id="continuous" aria-pressed="true" onclick="setMode(true)" title="여러 쪽을 세로로 이어 보기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 1v3h12V1M4 19v-3h12v3"/><rect x="4" y="7" width="12" height="6" rx="1"/></svg>스크롤</button>
 <button id="single" aria-pressed="false" onclick="setMode(false)" title="한 쪽씩 보기"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="2" width="12" height="16" rx="1.5"/><path d="M7 7h6M7 10h6M7 13h4"/></svg>한 쪽</button>
-</div><div class="vjump"><button id="vprev" title="이전 쪽 (←)" aria-label="이전 쪽" onclick="turn(-1)">‹</button><input id="vnum" aria-label="이동할 쪽" type="number" min="1" inputmode="numeric" onfocus="this.select()" onchange="paint(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();$('paper').focus({preventScroll:true})}"><span id="vtotal"></span><button id="vnext" title="다음 쪽 (→)" aria-label="다음 쪽" onclick="turn(1)">›</button></div><div class="vzoom"><button aria-label="축소" onclick="zoomBy(-.5)">−</button><button id="vfit" aria-label="폭 맞춤" onclick="zoomBy(0)">100%</button><button aria-label="확대" onclick="zoomBy(.5)">＋</button></div></div>
+</div><div class="vjump"><button id="vprev" title="이전 쪽 (←)" aria-label="이전 쪽" onclick="turn(-1)">‹</button><input id="vnum" aria-label="이동할 쪽" type="number" min="1" inputmode="numeric" onfocus="this.select()" onchange="visitPage(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();$('paper').focus({preventScroll:true})}"><span id="vtotal"></span><button id="vnext" title="다음 쪽 (→)" aria-label="다음 쪽" onclick="turn(1)">›</button></div><div class="vzoom"><button aria-label="축소" onclick="zoomBy(-.5)">−</button><button id="vfit" aria-label="폭 맞춤" onclick="zoomBy(0)">100%</button><button aria-label="확대" onclick="zoomBy(.5)">＋</button></div></div>
 <div id="targetStrip" hidden><button id="targetBack" onclick="locateItem()" title="해당 품목으로 돌아가기"></button><button id="switchMark" aria-pressed="true" onclick="toggleMark()">강조 끄기</button></div>
 <div id="paper" tabindex="0" role="region" aria-label="문서 본문" aria-keyshortcuts="ArrowLeft ArrowRight"></div><div id="vcaution"></div></dialog>
 
@@ -288,13 +332,13 @@ const ic=k=>'<svg style="vertical-align:middle" viewBox="0 0 24 24" aria-hidden=
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=ic(e.dataset.i))
 let mode='all',cat='전체',layout=0,heroNum=0,fav=new Set(),comp=new Set(),visible=[],notice
 try{fav=new Set(JSON.parse(localStorage.getItem('rndpick-robotics-public-2027-v1')||'[]'))}catch{}
-const tabs={all:'추천 과제',live:'본공고',survey:'수요조사 2',soon:'사전공개·예고',farm:'농업 피지컬 AI',brief:'공고 분석집',fav:'찜한 과제'}
+const tabs={all:'추천 과제',timeline:'일정 지도',live:'본공고',survey:'수요조사 2',soon:'사전공개·예고',farm:'농업 피지컬 AI',brief:'공고 분석집',fav:'찜한 과제'}
 const tags=['전체',...new Set(A.map(a=>a.cat))]
 $('nm').textContent=M.length;$('stamp').textContent=D.asof.replaceAll('-','.')
 function options(id,title,vals){$(id).innerHTML='<option value="">'+title+'</option>'+[...new Set(vals)].map(s=>'<option>'+esc(s)+'</option>').join('')}
 options('org','전체 부처',A.flatMap(a=>a.org.includes('경찰청·소방청')?['경찰청','소방청','해양경찰청']:a.org.split('·')).sort((a,b)=>a.localeCompare(b,'ko')))
 options('stage','전체 단계',A.map(a=>a.stage))
-function go(k){mode=k;cat='전체';for(let i of ['org','stage','q'])$(i).value='';$('sort').selectedIndex=0;render();window.scrollTo(0,0)}
+function go(k){mode=k;span=lane='all';cat='전체';for(let i of ['org','stage','q'])$(i).value='';$('sort').selectedIndex=0;render();window.scrollTo(0,0)}
 function home(){go('all')}
 function logo(){return '<small>' +D.asof.replaceAll('-','. ')+' 기준 &nbsp;·&nbsp; 2027 로봇·공간인지 R&amp;D</small>'}
 function hero(step=0){
@@ -360,6 +404,7 @@ function locateItem(){
  const ctx=state
  if(!ctx?.target)return
  const [p,rects]=ctx.target
+ ctx.anchor=true;ctx.moved=false
  const done=paint(p)
  const node=ctx.pages[p],top=Math.min(...rects.map(b=>b[1]))/100
  const x=Math.min(...rects.map(b=>b[0]))/100
@@ -367,6 +412,7 @@ function locateItem(){
  const need=below*node.offsetHeight>paper.clientHeight-2*inset()-16
  paper.scrollTop=node.offsetTop-inset()+(need?Math.max(0,top*node.offsetHeight-paper.clientHeight*.24):0)
  paper.scrollLeft=ctx.zoom===1?0:Math.max(0,x*node.offsetWidth-paper.clientWidth*.1)
+ ctx.restTop=paper.scrollTop;ctx.restLeft=paper.scrollLeft
  return done
 }
 const kilo=s=>s>=1e6?(s/1e6).toFixed(1)+' MB':Math.ceil(s/1e3)+' KB'
@@ -480,16 +526,20 @@ function toggleMark(){
  $('switchMark').setAttribute('aria-pressed',!hidden)
  $('switchMark').textContent=hidden?'강조 켜기':'강조 끄기'
 }
-function preview(k,p=1,id=0){
+function preview(k,p=1,id=0,route=null){
  releaseReader()
  const f=files[k],ctx=state={k,f,p:Math.min(f.pages,Math.max(1,p)),zoom:1,continuous:true,active:new Map(),pages:[null]}
  ctx.target=destinations[id]?.[k]
  if(ctx.target&&k==='f20_0'&&window.innerWidth<700)ctx.zoom=window.innerWidth<480?4:3
+ ctx.source=validId(id)
+ ctx.anchor=route?route.anchor:!!ctx.target
+ if(route){ctx.zoom=route.zoom;ctx.continuous=route.continuous;ctx.moved=!!(route.x||route.y)}
  $('targetStrip').hidden=!ctx.target
  if(ctx.target){
   $('targetBack').textContent=ctx.target[0]+'쪽 · '+get(id).title
   if($('reader').classList.contains('noMarks'))toggleMark()
  }
+ if(ctx.target&&route?.hide)toggleMark()
  $('vname').textContent=f.t;$('vfile').textContent=f.e.toUpperCase()+' · '+kilo(f.s);$('vnum').max=f.pages;$('vtotal').textContent='/ '+f.pages;$('vsav').onclick=()=>saveFile(k)
  $('vcaution').textContent=f.e==='pdf'?'PDF 원문 · 문서에 인쇄된 쪽 번호와 다를 수 있어.':f.e==='docx'?'워드 양식의 본문만 표시해. 표와 서식은 원본에서 확인해.':'한글 변환 미리보기 · 표, 수식, 글꼴, 쪽 나눔은 원본과 다를 수 있어.'
  if(!$('reader').open)$('reader').showModal()
@@ -503,8 +553,11 @@ function preview(k,p=1,id=0){
  ctx.tail=document.createElement('div');ctx.tail.className='endspace';ctx.tail.setAttribute('aria-hidden','true')
  fragment.append(ctx.tail);paper.append(fragment)
  paper.scrollLeft=0;paper.focus({preventScroll:true})
- layoutPages(ctx,0)
- return ctx.target?locateItem():ctx.active.get(ctx.p).done
+ layoutPages(ctx,route?.y||0)
+ if(route?.x)paper.scrollLeft=route.x*ctx.pages[ctx.p].offsetWidth
+ const result=ctx.anchor?locateItem():ctx.active.get(ctx.p).done
+ ctx.restTop=paper.scrollTop;ctx.restLeft=paper.scrollLeft
+ return result
 }
 function inset(){return parseFloat(getComputedStyle(paper).paddingTop)}
 function layoutPages(ctx,ratio){
@@ -556,6 +609,7 @@ function paint(num,ratio=0){
  const page=ctx.pages[p]
  $('vnum').value=p
  paper.scrollTop=page.offsetTop-inset()+ratio*page.offsetHeight
+ ctx.restTop=paper.scrollTop;ctx.restLeft=paper.scrollLeft
  return showWindow(ctx,p)
 }
 function showWindow(ctx,p){
@@ -575,19 +629,18 @@ function showWindow(ctx,p){
  indicate(ctx,p)
  return ctx.active.get(p).done
 }
-paper.addEventListener('scroll',()=>{
- const ctx=state
- if(!ctx?.continuous||ctx.frame)return
- ctx.frame=requestAnimationFrame(()=>{
-  ctx.frame=0
-  if(state!==ctx||!ctx.continuous)return
-  let p=ctx.p
+function syncPaper(ctx){
+ if(ctx!==state)return
+ let p=ctx.p
+ if(ctx.continuous){
   const y=paper.scrollTop+inset()+Math.min(96,paper.clientHeight*.18)
   while(p<ctx.f.pages&&ctx.pages[p+1].offsetTop<=y)p++
   while(p>1&&ctx.pages[p].offsetTop>y)p--
-  showWindow(ctx,p)
- })
-},{passive:true})
+  if(p!==ctx.p)showWindow(ctx,p)
+ }
+ scrollRoute(ctx)
+}
+paper.addEventListener('scroll',()=>{const ctx=state;if(!ctx||ctx.frame)return;ctx.frame=requestAnimationFrame(()=>{ctx.frame=0;syncPaper(ctx)})},{passive:true})
 new ResizeObserver(()=>{
  const ctx=state
  if(ctx&&(ctx.width!==paper.clientWidth||ctx.height!==paper.clientHeight))layoutPages(ctx,positionFraction(ctx))
@@ -638,6 +691,83 @@ async function renderSheet(ctx,p,rec){
 }
 
 function briefbutton(i){let m=M[i];return '<button class="briefrow" onclick="openBrief('+i+')"><span class="sub">'+m.date+'</span><strong>'+esc(m.subject)+'</strong><span class="tag">'+(sets[i]?'원문 '+sets[i].length+'개':i===14?'후속 원문':'공식 링크')+'</span>'+ic('right')+'</button>'}
+let span='all',lane='all'
+const calendarMonths=['2026-12','2027-01','2027-02','2027-03']
+const dayNum=s=>Math.floor(Date.parse(s+'T00:00:00Z')/86400000)
+const dayKey=n=>new Date(n*86400000).toISOString().slice(0,10)
+const monthEnd=m=>dayNum(dayKey(dayNum(m+'-01')+32).slice(0,7)+'-01')-1
+const stamp=n=>dayKey(n).slice(5).replace('-','.')
+const laneNames={all:'전체',fund:'신청',ask:'수요조사',notice:'공개 종료',plan:'예정',wait:'미정'}
+function scheduleOf(a){
+ const w=a.when
+ if(a.deadline){
+  const end=dayNum(a.deadline.slice(0,10)),mo=w.slice(0,2)
+  const start=dayNum((+a.deadline.slice(0,4)-(+mo>+a.deadline.slice(5,7)?1:0))+'-'+w.slice(0,5).replace('.','-'))
+  const ap=a.approval.match(/^(\d+)\.(\d+) (\d+:\d+)/)
+  const approval=ap?dayNum('2027-'+ap[1].padStart(2,'0')+'-'+ap[2].padStart(2,'0')):null
+  return {a,start,end,approval,kind:'fund',label:stamp(end)+' '+a.deadline.slice(11,16),note:stamp(start)+' ~ '+stamp(end)+' '+a.deadline.slice(11,16)+(ap?' · 승인 '+stamp(approval)+' '+ap[3]:a.approval.includes('미확인')?' · 승인 시각 미확인':' · 승인 동일')}
+ }
+ if(a.survey){
+  const start=dayNum(w.slice(0,10).replaceAll('.','-'))
+  return {a,start,end:start,kind:'ask',label:'의견 제출',note:stamp(start)+' '+w.slice(11)+' · 연구비 신청 아님'}
+ }
+ if(w.includes('공개 종료')){
+  const start=dayNum('2026-'+w.slice(0,5).replace('.','-'))
+  return {a,start,end:start,kind:'notice',label:'공개 종료',note:w}
+ }
+ const mo=w.match(/(\d+)월/)
+ if(mo){
+  const m='2027-'+mo[1].padStart(2,'0')
+  return {a,start:dayNum(m+'-01'),end:monthEnd(m),kind:'plan',label:w.includes('접수')?'접수 예정':'공모 예정',note:w}
+ }
+ if(w.startsWith('1.4 '))return {a,start:dayNum('2027-01-04'),end:dayNum('2027-01-04'),kind:'plan',label:'세부공고 예정',note:w}
+ if(w.startsWith('2.1 ~'))return {a,start:dayNum('2027-02-01'),end:dayNum('2027-03-02'),kind:'plan',label:'접수 예고',note:w}
+ return {a,kind:'wait',note:w}
+}
+function calendarBoard(rows){
+ const whole=span==='all',begin=dayNum(whole?'2026-12-07':span+'-01'),end=monthEnd(whole?'2027-03':span)
+ const days=end-begin+1,unit=n=>(100*n/days)+'%',place=n=>unit(n-begin)
+ const within=n=>n>=begin&&n<=end
+ const dist=(a,b)=>'left:'+place(Math.max(a,begin))+';width:'+unit(Math.min(b,end)-Math.max(a,begin)+1)
+ const events=rows.map(scheduleOf).filter(e=>whole||within(e.approval)||e.end>=begin&&e.start<=end)
+ const groups=Object.keys(laneNames).slice(1)
+ const available=events.filter(e=>lane==='all'||e.kind===lane)
+ $('count').textContent=available.length+'건'
+ const byEnd=(a,b)=>(a.end||0)-(b.end||0)||a.a.id-b.a.id
+ const head='<div class="tmTop"><div class="tmMonths">'+['all',...calendarMonths].map(m=>'<button data-period="'+m+'" aria-pressed="'+(span===m)+'">'+(m==='all'?'전체 기간':+m.slice(5)+'월')+'</button>').join('')+'</div><small>2026.12 ~ 2027.03 · 한국시간</small></div>'
+ const chips='<div class="tmLegend">'+['all',...groups].map(k=>'<button class="tm-'+k+'" data-lane="'+k+'" aria-pressed="'+(lane===k)+'">'+laneNames[k]+' <b>'+(k==='all'?events.length:events.filter(e=>e.kind===k).length)+'</b></button>').join('')+'</div>'
+ const marks=calendarMonths.filter(m=>whole||span===m).map(m=>'<strong style="'+dist(dayNum(m+'-01'),monthEnd(m))+'">'+m.slice(0,4)+'년 '+(+m.slice(5))+'월</strong>').join('')
+ const ticks=[],lines=[]
+ for(let n=begin;n<=end;n++){
+  const date=dayKey(n),day=+date.slice(-2),weekday=new Date(n*86400000).getUTCDay()
+  if(day===1||weekday===1)lines.push('<i class="'+(day===1?'monthLine':'weekLine')+'" style="left:'+place(n)+'"></i>')
+  if(whole?weekday===1:day%2===1)ticks.push('<span style="left:'+unit(n-begin+.5)+'">'+day+'</span>')
+ }
+ const today=dayNum(new Date(Date.now()+9*3600000).toISOString().slice(0,10))
+ const now=within(today)?'<i class="tmToday" style="left:'+unit(today-begin+.5)+'"></i>':''
+ const grid=lines.join('')+now
+ const names={fund:'연구비 신청',ask:'기술수요조사 · 의견 제출',notice:'사전공개 종료',plan:'공모·접수 예정',wait:'일정 미정'}
+ const plot=e=>{
+  const {a,kind,start,end:finish,label,note,approval}=e,point=start===finish
+  let bar=''
+  if(kind==='wait')bar='<span class="tmWait">'+esc(note)+'</span>'
+  else if(start<=end&&finish>=begin){
+   const pos=point?'left:'+unit(start-begin+.5):dist(start,finish)
+   const flip=start>begin+days*.62
+   bar='<span class="tmBar '+(point?'tmPoint':'')+'" style="'+pos+'">'+(point||Math.min(finish,end)-Math.max(start,begin)<(whole?12:6)?'':'<b>'+label+'</b>')+'</span>'
+   if(point||Math.min(finish,end)-Math.max(start,begin)<(whole?12:6))bar+='<span class="tmSide '+(flip?'flip':'')+'" style="left:'+unit((flip?Math.max(start,begin):Math.min(end,finish))-begin+.5)+'">'+label+'</span>'
+  }
+  if(approval&&within(approval))bar+='<i class="tmApprove" style="left:'+unit(approval-begin+.5)+'" title="기관 승인 '+stamp(approval)+'"></i>'
+  return '<button class="tmRow tm-'+kind+'" data-event="'+a.id+'" onclick="openItem('+a.id+')" title="'+esc(a.title+' · '+note)+'"><span class="tmName"><b>'+esc(a.title)+'</b><small>'+esc(a.org)+' · '+(a.survey?'수요조사':val(a)+'억 원 · '+a.kind)+'</small><em>'+esc(note)+'</em></span><span class="tmTrack">'+grid+bar+'</span></button>'
+ }
+ const body=groups.map(k=>{
+  const entries=available.filter(e=>e.kind===k).sort(byEnd)
+  return entries.length?'<div class="tmGroup tm-'+k+'"><span>'+names[k]+' · '+entries.length+'</span></div>'+entries.map(plot).join(''):''
+ }).join('')
+ const axis='<div class="tmAxis"><div class="tmName">과제명 · 일정 <small>과제를 누르면 원문과 상세 정보가 열려.</small></div><div class="tmTrack">'+marks+ticks.join('')+grid+'</div></div>'
+ return head+chips+'<div class="tmKey"><span>신청 기간</span><span>별도 기관 승인</span><span>예정 범위</span>'+(now?'<span>오늘 '+stamp(today)+'</span>':'')+'</div>'+(body?'<div id="board" tabindex="0" aria-label="과제 일정표"><div class="tmInner '+(whole?'wide':'')+'">'+axis+body+'</div></div>':'<div class="empty">이 기간과 조건에 해당하는 과제가 없어.</div>')+'<p class="tmHint">예정 범위는 공고가 나올 수 있는 시기야. 공개 종료일은 신청 마감과 구분해 봐. 일정 미정 항목은 전체 기간에서 확인할 수 있어.</p>'
+}
+
 function render(){
  $('nf').textContent=fav.size
  $('nav').innerHTML=Object.entries(tabs).filter(([k])=>k!='fav'&&k!='brief').map(([k,v])=>'<button data-mode="'+k+'" class="'+(mode==k?'active':'')+'">'+v+'</button>').join('')+logo()
@@ -646,9 +776,10 @@ function render(){
  $('catalog').style.marginTop=$('intro').hidden?'24px':''
  $('cats').hidden=brief;document.querySelector('.toolbar').hidden=brief
  $('cats').innerHTML=tags.map(t=>'<button data-cat="'+t+'" class="'+(cat==t?'on':'')+'">'+t+'</button>').join('')
+ $('layout').hidden=$('sort').hidden=mode==='timeline'
  $('layout').innerHTML=ic(layout?'grid':'list');$('layout').ariaLabel=layout?'카드로 보기':'표로 보기'
  $('title').textContent=brief?'공고 분석집':q?'검색 결과':mode=='all'?'로봇·공간인지 추천 과제':tabs[mode]
- let rows=A.filter(a=>(!org||a.org.includes(org)||org=='해양경찰청'&&a.org.includes('해경'))&&(!stage||stage==a.stage)&&(cat=='전체'||cat==a.cat)&&(mode=='all'&&(!a.survey||q||stage==='기술수요조사')||mode=='survey'&&a.survey||mode=='live'&&!!a.deadline||mode=='soon'&&!a.survey&&!a.deadline||mode=='farm'&&[12,13,16].includes(a.brief[0])||mode=='fav'&&fav.has(a.id))&&matches([a.title,a.org,a.pitch,a.proposal||'',a.why||"",a.risk,a.cat,a.role,a.stage,a.amount,a.brief[0]===13?'농진청':'',a.id===4?'하수관로 주행형 주변 공동탐사 지하 공동':a.id===1?'3D 지도 국토부':'',a.org=='국토교통부'?'국토부':'',a.org==='기후에너지환경부'?'환경부':'',a.brief[0]==11?'해양경찰청':'',a.org=='산업통상부'?'산업부':'',a.org=='중소벤처기업부'?'중기부':'', [12,13,16].includes(a.brief[0])?'농업 피지컬 AI':''].join(' ')))
+ let rows=A.filter(a=>(!org||a.org.includes(org)||org=='해양경찰청'&&a.org.includes('해경'))&&(!stage||stage==a.stage)&&(cat=='전체'||cat==a.cat)&&(mode==='timeline'||mode=='all'&&(!a.survey||q||stage==='기술수요조사')||mode=='survey'&&a.survey||mode=='live'&&!!a.deadline||mode=='soon'&&!a.survey&&!a.deadline||mode=='farm'&&[12,13,16].includes(a.brief[0])||mode=='fav'&&fav.has(a.id))&&matches([a.title,a.org,a.pitch,a.proposal||'',a.why||"",a.risk,a.cat,a.role,a.stage,a.amount,a.brief[0]===13?'농진청':'',a.id===4?'하수관로 주행형 주변 공동탐사 지하 공동':a.id===1?'3D 지도 국토부':'',a.org=='국토교통부'?'국토부':'',a.org==='기후에너지환경부'?'환경부':'',a.brief[0]==11?'해양경찰청':'',a.org=='산업통상부'?'산업부':'',a.org=='중소벤처기업부'?'중기부':'', [12,13,16].includes(a.brief[0])?'농업 피지컬 AI':''].join(' ')))
  if(sort===1)rows.sort((a,b)=>(a.deadline||'z').localeCompare(b.deadline||'z'))
  if(sort===2&&mode!='survey')rows=rows.filter(a=>a.kind.includes('총액')||a.kind.includes('국비')||a.kind.includes('과제당')).sort((a,b)=>b.amount-a.amount)
  if(sort===3)rows.sort((a,b)=>M[b.brief[0]].date.localeCompare(M[a.brief[0]].date)||(b.brief[0]>=17?b.brief[0]:-b.brief[0])-(a.brief[0]>=17?a.brief[0]:-a.brief[0]))
@@ -659,9 +790,9 @@ function render(){
  $('extra').hidden=$('intro').hidden
  if(mode==='survey'){$('msg').hidden=false;$('msg').innerHTML='<div class="askpanel"><strong>연구비 신청 아님 · 기술수요조사</strong><br>연구 주제와 현장 문제를 제안하는 단계야. 아래 날짜는 의견 제출 기한이야. 접수해도 예산 배정이나 본공고가 보장되지 않아.</div>'}
  $('count').textContent=(brief?mdx.length:rows.length)+'건'
- $('results').className=brief||layout?'':'grid'
- $('results').innerHTML=(brief?mdx.map(briefbutton).join(''):rows.length?(layout?listing(rows):rows.map(card).join('')):'')||'<div class="empty"><h3>'+(mode=='fav'&&!fav.size?'하트로 관심 과제를 모아 봐.':'조건에 맞는 결과가 없어.')+'</h3><br><button class="btn" onclick="home()">전체 과제 보기</button></div>'
- $('tray').hidden=!comp.size;$('tray').innerHTML='<b>비교함 '+comp.size+' / 3</b><button style="color:white" onclick="comp.clear();render()">비우기</button><button class="btn" onclick="compare()">비교하기 '+ic('arrow')+'</button>'
+ $('results').className=brief||layout||mode==='timeline'?'':'grid'
+ $('results').innerHTML=mode==='timeline'?calendarBoard(rows):(brief?mdx.map(briefbutton).join(''):rows.length?(layout?listing(rows):rows.map(card).join('')):'')||'<div class="empty"><h3>'+(mode=='fav'&&!fav.size?'하트로 관심 과제를 모아 봐.':'조건에 맞는 결과가 없어.')+'</h3><br><button class="btn" onclick="home()">전체 과제 보기</button></div>'
+ $('tray').hidden=!comp.size;$('tray').innerHTML='<b>비교함 '+comp.size+' / 3</b><button style="color:white" onclick="transition(()=>{comp.clear();render()})">비우기</button><button class="btn" onclick="compare()">비교하기 '+ic('arrow')+'</button>'
 }
 function show(t,s,keep=false){$('dlabel').textContent=t;$('detail').innerHTML=s;if(!$('dialog').open)$('dialog').showModal();document.body.style.overflow='hidden';if(!keep)$('dialog').scrollTop=0}
 function closeD(){$('dialog').close()}
@@ -686,9 +817,251 @@ function openItem(id,keep=false){
  show('과제 상세 · '+String(id).padStart(2,'0'),s,keep)
 }
 function compare(){let items=Array.from(comp,get);if(items.length<2)return toast('비교할 과제를 하나 더 선택해 줘.');show('과제 비교','<h2>후보 '+items.length+'개 비교</h2><div class="note">예산 기준이 다른 과제는 금액 옆의 범위를 확인해. 모바일에서는 표를 옆으로 넘겨 봐.</div><div class="scroll"><table class="tbl"><tbody>'+[['과제',a=>'<button class="accent" onclick="openItem('+a.id+')">'+a.title+'</button>'],['부처',a=>a.org],['단계',tag],['예산',a=>a.survey?'연구비 신청 아님':val(a)+'억 원<br>'+a.kind],['첫해',a=>a.survey?'해당 없음':a.first=='-'?'미확인':a.first+'억 원'],['기간',a=>a.period],['일정',a=>a.survey?'의견 제출 '+a.when:a.when],['기관 승인',a=>a.approval],['역할',a=>a.role],['연구 기여',a=>a.pitch],['참여 조건',a=>a.risk],['분석',a=>'<button class="accent" onclick="openBrief('+a.brief[0]+')">분석 보기</button>']].map(([k,fn])=>'<tr><th>'+k+'</th>'+items.map(a=>'<td>'+fn(a)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>')}
-$('nav').onclick=e=>{if(e.target.dataset.mode)go(e.target.dataset.mode)}
-$('cats').onclick=e=>{if(e.target.dataset.cat){cat=e.target.dataset.cat;render()}}
-$('layout').onclick=()=>{layout=1-layout;render()}
-for(let k of ['org','stage','sort','q'])$(k).oninput=render
-render()
+// Public fragments describe what to open. Saved hearts remain local.
+let panel='',restoring=false,nesting=0,typing=false,lastScroll=0,lastHash='',scrollTimer
+const dialog=$('dialog'),reader=$('reader')
+const integer=(n,min,max,def)=>n!==null&&Number.isInteger(+n)&&+n>=min&&+n<=max?+n:def
+const validId=n=>get(+n)?.id||0
+const filters=['org','stage','q']
+const own=(obj,k)=>Object.prototype.hasOwnProperty.call(obj,k)
+const panels=()=>Array.from($('detail').querySelectorAll('details'))
+function rangePos(node,horizontal=false){
+ if(!node)return 0
+ const room=horizontal?node.scrollWidth-node.clientWidth:node.scrollHeight-node.clientHeight
+ return room>0?Math.round((horizontal?node.scrollLeft:node.scrollTop)*10000/room):0
+}
+function fragment(){
+ const q=new URLSearchParams()
+ if(mode!=='all')q.set('tab',mode)
+ if(mode==='timeline'){
+  if(span!=='all')q.set('month',span)
+  if(lane!=='all')q.set('lane',lane)
+  const board=$('board'),across=rangePos(board,true)
+  if(across)q.set('across',across)
+  if(board?.scrollTop){
+   const top=board.getBoundingClientRect().top+board.querySelector('.tmAxis').offsetHeight+1
+   const row=Array.from(board.querySelectorAll('[data-event]')).find(n=>n.getBoundingClientRect().bottom>top)
+   if(row){
+    q.set('row',row.dataset.event)
+    const dy=board.scrollTop+board.querySelector('.tmAxis').offsetHeight-row.offsetTop
+    if(dy)q.set('dy',Math.round(dy))
+   }
+  }
+ }
+ if(heroNum)q.set('pick',heroNum+1)
+ for(const k of filters)if($(k).value)q.set(k,$(k).value)
+ if(cat!=='전체')q.set('cat',cat)
+ if($('sort').selectedIndex)q.set('sort',$('sort').selectedIndex)
+ if(layout)q.set('view','list')
+ if(comp.size)q.set('compare',[...comp].join(','))
+ if(panel){
+  const [key,id]=panel.split(':')
+  q.set(key,id)
+  const opened=panels().map((n,i)=>n.open?i:-1).filter(n=>n>=0).join(',')
+  if(opened!==dialog.dataset.initial)q.set('expand',opened||'-')
+  const filter=dialog.querySelector('.finder')?.value
+  if(filter)q.set('fileSearch',filter)
+  const read=rangePos(dialog)
+  if(read)q.set('read',read)
+ }
+ if(state){
+  q.set('doc',state.k);q.set('page',state.p)
+  if(state.source&&panel!=='item:'+state.source)q.set('source',state.source)
+  if(!state.continuous)q.set('mode','single')
+  if(state.zoom!==1||state.k==='f20_0')q.set('zoom',state.zoom)
+  if(state.target&&reader.classList.contains('noMarks'))q.set('mark','off')
+  if(state.anchor)q.set('at','item')
+  else if(state.moved){
+   const pos=Math.round(positionFraction(state)*1000),x=Math.round(paper.scrollLeft/Math.max(1,state.pages[state.p].offsetWidth)*1000)
+   if(pos>0)q.set('y',pos)
+   if(x>0)q.set('x',x)
+  }
+ }
+ const str=q.toString()
+ return str?'#'+str:''
+}
+function memory(){
+ const board=$('board'),list=$('results').querySelector('.scroll')
+ return {path:location.hash,y:scrollY,detail:dialog.scrollTop,grid:[board?.scrollLeft||0,board?.scrollTop||0],list:list?.scrollLeft||0,nav:$('nav').scrollLeft,cats:$('cats').scrollLeft,compare:dialog.querySelector('.scroll')?.scrollLeft||0}
+}
+function remember(){
+ if(!restoring&&lastHash===location.hash)history.replaceState(memory(),'',location.href)
+}
+function saveNav(replace=false){
+ if(restoring||nesting)return
+ clearTimeout(scrollTimer);scrollTimer=0
+ const hash=fragment()
+ const path=location.pathname+location.search+hash
+ if(hash===location.hash)remember()
+ else history[replace?'replaceState':'pushState']({...memory(),path:hash},'',path)
+ lastHash=location.hash
+ const name=state?files[state.k].t+' · '+state.p+'쪽':panel?$('detail').querySelector('h2')?.textContent:mode!=='all'?tabs[mode]:''
+ document.title=(name?name+' | ':'')+'Spatial AI 2027 과제 알림'
+}
+function transition(fn,replace=false){
+ if(restoring||nesting)return fn()
+ if(state&&state.frame){cancelAnimationFrame(state.frame);state.frame=0;syncPaper(state)}
+ if(state&&scrollTimer)saveNav(true)
+ remember();nesting++;lastScroll=0
+ let result
+ try{result=fn()}finally{nesting--}
+ saveNav(replace)
+ return result
+}
+function navigate(fn){return function(...args){return transition(()=>fn(...args))}}
+const basePreview=preview,baseOpen=openItem,baseBrief=openBrief,baseCompare=compare,baseClose=closeD
+function assignPanel(key,fn){
+ panel=key
+ fn()
+ dialog.dataset.initial=panels().map((n,i)=>n.open?i:-1).filter(n=>n>=0).join(',')
+}
+openItem=navigate((id,keep)=>{if(validId(id))assignPanel('item:'+id,()=>baseOpen(+id,keep))})
+openBrief=navigate(i=>{if(M[i])assignPanel('brief:'+i,()=>baseBrief(+i))})
+compare=navigate(()=>comp.size>=2?assignPanel('panel:compare',baseCompare):baseCompare())
+closeD=navigate(()=>{panel='';baseClose()})
+dialog.oncancel=e=>{e.preventDefault();closeD()}
+dialog.onclose=()=>{if(!dialog.open)document.body.style.overflow=''}
+preview=navigate(basePreview)
+leave=navigate(leave)
+hero=navigate(hero)
+diff=navigate(diff)
+mark=navigate(mark)
+go=navigate(go)
+setMode=navigate(setMode)
+zoomBy=navigate(zoomBy)
+toggleMark=navigate(toggleMark)
+locateItem=navigate(locateItem)
+function visitPage(p){
+ if(!state)return
+ return transition(()=>{state.anchor=false;state.moved=false;return paint(p)})
+}
+turn=n=>{if(state&&state.p+n>0&&state.p+n<=state.f.pages)return visitPage(state.p+n)}
+function scrollRoute(ctx){
+ if(!ctx||state!==ctx||restoring||nesting)return
+ if(ctx.restTop===paper.scrollTop&&ctx.restLeft===paper.scrollLeft)return
+ ctx.restTop=paper.scrollTop;ctx.restLeft=paper.scrollLeft
+ ctx.anchor=false;ctx.moved=true
+ const tick=performance.now(),changed=Number(new URLSearchParams(location.hash.slice(1)).get('page'))!==ctx.p
+ if(changed){saveNav(lastScroll>0&&tick-lastScroll<550);lastScroll=tick}
+ else {clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{if(state===ctx)saveNav(true)},160)}
+}
+function backgroundRoute(hash){
+ const q=new URLSearchParams(hash.slice(1))
+ for(const k of ['page','mode','zoom','mark','at','x','y'])q.delete(k)
+ return q.toString()
+}
+function documentPosition(q,k,id){
+ const pg=integer(q.get('page'),1,files[k].pages,1),z=+q.get('zoom')
+ return {pg,anchor:q.get('at')==='item'&&destinations[id]?.[k]?.[0]===pg,zoom:z>=1&&z<=4&&Number.isInteger(z*2)?z:1,continuous:q.get('mode')!=='single',hide:q.get('mark')==='off',x:integer(q.get('x'),0,1000,0)/1000,y:integer(q.get('y'),0,1000,0)/1000}
+}
+function positionReader(ctx,r){
+ cancelAnimationFrame(ctx.frame);ctx.frame=0
+ const reflow=ctx.continuous!==r.continuous||ctx.zoom!==r.zoom
+ if(ctx.zoom!==r.zoom&&ctx.f.e==='pdf')for(const p of ctx.active.keys())disposePage(ctx,p)
+ if(ctx.target&&r.hide!==reader.classList.contains('noMarks'))toggleMark()
+ ctx.anchor=r.anchor;ctx.moved=!!(r.x||r.y)
+ ctx.zoom=r.zoom;ctx.continuous=r.continuous
+ if(reflow){ctx.p=r.pg;layoutPages(ctx,r.y)}
+ else paint(r.pg,r.y)
+ if(r.anchor)locateItem()
+ else paper.scrollLeft=r.x*ctx.pages[r.pg].offsetWidth
+ ctx.restTop=paper.scrollTop;ctx.restLeft=paper.scrollLeft
+}
+function restore(){
+ clearTimeout(scrollTimer);lastScroll=0;typing=false;restoring=true
+ const q=new URLSearchParams(location.hash.slice(1)),s=history.state?.path===location.hash?history.state:null
+ try{
+  if(reader.open&&state&&q.get('doc')===state.k&&backgroundRoute(lastHash)===backgroundRoute(location.hash)){
+   positionReader(state,documentPosition(q,state.k,state.source))
+   return
+  }
+  if(reader.open){releaseReader();reader.close()}
+  if(dialog.open)baseClose()
+  panel='';document.body.style.overflow=''
+  mode=own(tabs,q.get('tab'))?q.get('tab'):'all'
+  span=calendarMonths.includes(q.get('month'))?q.get('month'):'all'
+  lane=own(laneNames,q.get('lane'))?q.get('lane'):'all'
+  layout=+(q.get('view')==='list')
+  cat=tags.includes(q.get('cat'))?q.get('cat'):'전체'
+  heroNum=integer(q.get('pick'),1,5,1)-1
+  for(const k of filters)$(k).value=q.get(k)||''
+  for(const k of ['org','stage'])if($(k).selectedIndex<0)$(k).selectedIndex=0
+  $('sort').selectedIndex=['timeline','brief'].includes(mode)?0:integer(q.get('sort'),0,3,0)
+  comp=new Set((q.get('compare')||'').split(',').map(validId).filter(Boolean).slice(0,3))
+  hero();render()
+  const item=validId(q.get('item')),bi=integer(q.get('brief'),0,M.length-1,-1)
+  if(item)openItem(item)
+  else if(bi>=0)openBrief(bi)
+  else if(q.get('panel')==='compare'&&comp.size>1)compare()
+  if(panel){
+   if(q.has('expand'))panels().forEach((n,i)=>n.open=q.get('expand').split(',').includes(String(i)))
+   const f=dialog.querySelector('.finder')
+   if(f&&q.get('fileSearch')){f.value=q.get('fileSearch');findFiles(f)}
+  }
+  const k=q.get('doc')
+  if(k&&own(files,k)&&files[k].pages){
+   const id=validId(q.get('source'))||item,route=documentPosition(q,k,id)
+   basePreview(k,route.pg,id,route)
+  }else if(k)toast('이 문서는 미리보기를 열 수 없어. 원문 목록을 확인해 줘.')
+  if(!s){
+   const board=$('board')
+   if(board){
+    const row=board.querySelector('[data-event="'+validId(q.get('row'))+'"]')
+    if(row)board.scrollTop=row.offsetTop-board.querySelector('.tmAxis').offsetHeight+integer(q.get('dy'),-100,row.offsetHeight-1,1)
+    board.scrollLeft=integer(q.get('across'),0,10000,0)/10000*(board.scrollWidth-board.clientWidth)
+   }
+   if(panel)dialog.scrollTop=integer(q.get('read'),0,10000,0)/10000*(dialog.scrollHeight-dialog.clientHeight)
+  }
+  if(s){
+   dialog.scrollTop=s.detail
+   const board=$('board')
+   if(board)board.scrollTo(...s.grid)
+   $('results').querySelector('.scroll')?.scrollTo(s.list,0)
+   dialog.querySelector('.scroll')?.scrollTo(s.compare,0)
+   $('nav').scrollLeft=s.nav;$('cats').scrollLeft=s.cats
+  }
+  window.scrollTo(0,s?.y||0)
+ }finally{restoring=false;lastHash=location.hash;saveNav(true)}
+}
+history.scrollRestoration='manual'
+window.addEventListener('popstate',restore)
+window.addEventListener('hashchange',()=>{if(lastHash!==location.hash)restore()})
+function copyHere(button){
+ if(state&&state.frame){cancelAnimationFrame(state.frame);state.frame=0;syncPaper(state)}
+ saveNav(true)
+ const url=location.href,base=button.dataset.caption||button.textContent
+ button.dataset.caption=base
+ const ok=()=>{button.textContent='복사됨';setTimeout(()=>button.textContent=base,1500)}
+ function manual(){window.prompt('이 주소를 복사해 줘.',url)}
+ if(navigator.clipboard?.writeText)navigator.clipboard.writeText(url).then(ok,manual)
+ else manual()
+}
+$('nav').onclick=e=>{const b=e.target.closest('[data-mode]');if(b)go(b.dataset.mode)}
+$('cats').onclick=e=>{if(e.target.dataset.cat)transition(()=>{cat=e.target.dataset.cat;render()})}
+$('layout').onclick=()=>transition(()=>{layout=1-layout;render()})
+$('results').addEventListener('click',e=>{
+ const el=e.target.closest('[data-period],[data-lane]')
+ if(el)transition(()=>{if(el.dataset.period)span=el.dataset.period;else lane=el.dataset.lane;render()})
+})
+for(const k of filters.concat('sort'))$(k).oninput=e=>{
+ const typed=k==='q'
+ transition(()=>render(),typed&&typing)
+ typing=typed
+}
+$('q').onblur=()=>typing=false
+$('q').onkeydown=e=>{if(e.key==='Enter')typing=false}
+dialog.addEventListener('click',e=>{
+ if(e.target.closest('summary')){remember();const path=location.hash;setTimeout(()=>{if(path===location.hash&&e.target.isConnected)saveNav()},0)}
+})
+let scrollMemory,searchingFiles=false
+document.addEventListener('scroll',e=>{
+ if(restoring||state||!(e.target===dialog||e.target.id==='board'))return
+ clearTimeout(scrollMemory)
+ const path=location.hash
+ scrollMemory=setTimeout(()=>{if(path===location.hash&&e.target.isConnected&&!state)saveNav(true)},180)
+},true)
+dialog.addEventListener('input',e=>{if(e.target.matches('.finder')){saveNav(searchingFiles);searchingFiles=true}})
+dialog.addEventListener('focusout',()=>searchingFiles=false)
+restore()
+
 </script></body></html>
